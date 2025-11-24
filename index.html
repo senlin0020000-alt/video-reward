@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>영상 시청 리워드 플랫폼</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="하루 10분 영상 시청만으로 보상을 받을 수 있는 참여형 광고 플랫폼입니다." />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+        "맑은 고딕", "Malgun Gothic", sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background-color: #f5f7fb;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e6f0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: #2b5cff;
+      letter-spacing: -0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: #555;
+    }
+
+    .nav-links a:hover {
+      color: #2b5cff;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, #2b5cff, #6174ff);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 18px rgba(43, 92, 255, 0.25);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid #c7cff5;
+      font-size: 13px;
+      color: #2b5cff;
+      background-color: #fff;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      background: radial-gradient(circle at top left, #eff3ff 0, #f5f7fb 45%);
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      line-height: 1.25;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 24px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+      font-size: 13px;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: #ffffff;
+      border: 1px solid #e1e5ff;
+      color: #444;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hero-small {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .hero-visual {
+      background-color: #ffffff;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(34, 55, 130, 0.12);
+      border: 1px solid #e1e5ff;
+    }
+
+    .hero-visual-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-visual-desc {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    .hero-visual-list {
+      list-style: none;
+      font-size: 13px;
+      color: #444;
+      display: grid;
+      gap: 6px;
+    }
+
+    .hero-visual-list li::before {
+      content: "• ";
+      color: #2b5cff;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      background-color: #f5f7fb;
+    }
+
+    section:nth-of-type(even) {
+      background-color: #ffffff;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(45, 52, 89, 0.1);
+      border: 1px solid #e7ecff;
+    }
+
+    .card-icon {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card-text {
+      font-size: 13px;
+      color: #555;
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step {
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid #e1e5ff;
+      box-shadow: 0 10px 26px rgba(48, 60, 120, 0.08);
+      position: relative;
+    }
+
+    .step-number {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background-color: #2b5cff;
+      color: #fff;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-text {
+      font-size: 13px;
+      color: #555;
+    }
+
+    /* FAQ */
+    .faq {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid #e1e5ff;
+    }
+
+    .faq-q {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: #2b3a70;
+    }
+
+    .faq-a {
+      font-size: 13px;
+      color: #555;
+    }
+
+    /* People / testimonials */
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #eef1ff;
+      color: #4353aa;
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .quote-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid #e2e6ff;
+      box-shadow: 0 8px 20px rgba(46, 61, 130, 0.08);
+      font-size: 13px;
+      color: #444;
+    }
+
+    .quote-name {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #777;
+      font-weight: 600;
+    }
+
+    /* 설치 안내용 리스트 */
+    .install-list {
+      padding-left: 18px;
+      margin-top: 6px;
+      font-size: 13px;
+      color: #555;
+      display: grid;
+      gap: 4px;
+    }
+
+    /* Footer CTA */
+    .cta {
+      text-align: center;
+      padding: 40px 16px 50px;
+      background: linear-gradient(135deg, #2b5cff, #6a7dff);
+      color: #fff;
+      margin-top: 10px;
+      border-radius: 26px;
+      box-shadow: 0 18px 40px rgba(17, 35, 120, 0.4);
+    }
+
+    .cta-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 10px;
+    }
+
+    .cta-text {
+      font-size: 14px;
+      margin-bottom: 20px;
+      color: #edf0ff;
+    }
+
+    .cta .btn-primary {
+      background: #fff;
+      color: #2b5cff;
+      box-shadow: none;
+    }
+
+    /* 앱 스토어 버튼 */
+    .store-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .store-btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      font-size: 12px;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(4px);
+      cursor: pointer;
+    }
+
+    .store-btn span {
+      font-size: 15px;
+      margin-right: 4px;
+    }
+
+    .store-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    footer {
+      padding: 20px 0 24px;
+      font-size: 11px;
+      color: #999;
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        flex-direction: row;
+        gap: 8px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 40px;
+      }
+
+      .hero-title {
+        font-size: 26px;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .people-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta {
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="logo">영상리워드</div>
+        <div class="nav-links">
+          <a href="#how">어떻게 가능한가요</a>
+          <a href="#steps">참여 방법</a>
+          <a href="#install">앱 설치 안내</a>
+          <a href="#who">누가 사용하나요</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <a href="#cta" class="btn-primary">1분 만에 무료 가입</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div>
+        <h1 class="hero-title">
+          영상만 봐도<br />
+          보상이 쌓이는 곳
+        </h1>
+        <p class="hero-subtitle">
+          하루 10분, 핸드폰으로 짧은 영상만 시청해도<br />
+          광고 수익을 참여자와 함께 나누는 새로운 수익 루틴을 만들어 보세요.
+        </p>
+
+        <div class="hero-badges">
+          <span class="badge">📺 광고 시청만으로 적립</span>
+          <span class="badge">👥 수많은 이용자들이 참여 중</span>
+          <span class="badge">💳 언제든 은행 계좌 출금</span>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="#cta" class="btn-primary">지금 바로 시작하기</a>
+          <a href="#how" class="btn-outline">어떻게 가능한가요?</a>
+        </div>
+        <p class="hero-small">
+          가입·영상 시청·출금까지 전 과정 무료입니다. 어떤 선입금이나 투자도 요구하지 않아요.
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-visual-title">수익 구조 한눈에 보기</div>
+        <p class="hero-visual-desc">
+          광고주와 기업들이 지불한 광고비를, 영상을 시청해 주시는 참여자분들과 함께 나눕니다.
+        </p>
+        <ul class="hero-visual-list">
+          <li>기업 · 연예인 · 쇼핑몰이 광고 예산을 집행</li>
+          <li>저희 플랫폼에 홍보 영상을 등록</li>
+          <li>참여자들이 영상을 시청하고 반응</li>
+          <li>조회수·노출·클릭률이 올라가며 광고 효과 발생</li>
+          <li>발생한 수익을 참여자에게 보상으로 배분</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">왜 영상만 봐도 보상이 생기나요?</h2>
+        <p class="section-subtitle">
+          핵심은 광고비와 데이터 가치입니다. 시청자의 참여가 곧 수익이 되는 구조예요.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <div class="card-title">1. 광고 배당 모델</div>
+          <p class="card-text">
+            시청자가 영상을 보면 플랫폼에서 광고가 함께 노출됩니다.
+            이때 광고주는 영상 속 노출과 조회수에 대해 광고비를 지불하고,
+            저희는 이 수익을 참여자 보상으로 다시 나눠 드립니다.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📱</div>
+          <div class="card-title">2. 데이터 현금화</div>
+          <p class="card-text">
+            영상이 얼마나 오래 재생되는지, 어디에서 많이 나갔다 들어오는지,
+            어떤 콘텐츠가 인기 있는지 등의 시청 데이터는 매우 가치 있는 마케팅 자료입니다.
+            광고주와 창작자는 이 데이터를 얻기 위해 비용을 지불하고,
+            그 비용이 다시 참여자 보상으로 돌아옵니다.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📈</div>
+          <div class="card-title">3. 집단의 힘</div>
+          <p class="card-text">
+            한 사람이 몇 개의 영상을 보는 것만으로는 효과가 크지 않습니다.
+            하지만 저희는 수많은 회원이 동시에 참여하기 때문에
+            조회수, 체류 시간, 클릭률이 크게 올라가고,
+            광고주 입장에서는 정식 캠페인 수준의 효과가 나옵니다.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px;" class="card-grid">
+        <div class="card">
+          <div class="card-icon">🎁</div>
+          <div class="card-title">4. 후원 & 유료 콘텐츠</div>
+          <p class="card-text">
+            일부 영상은 팬들이 직접 후원하거나 소액 결제를 하는 유료 콘텐츠입니다.
+            이 경우 창작자가 수익을 얻는 동시에,
+            플랫폼을 통해 시청·참여해 주신 분들께도 이벤트나 추가 미션 형태로
+            보상이 제공됩니다.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤝</div>
+          <div class="card-title">5. 수익의 대부분을 참여자에게</div>
+          <p class="card-text">
+            저희 회장님은 "함께 버는 구조"를 가장 중요하게 생각합니다.
+            그래서 플랫폼이 가져가는 몫은 최소로 줄이고,
+            발생한 수익의 거의 전부를 참여자분들께 보상으로 돌려드리고 있습니다.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔐</div>
+          <div class="card-title">6. 안정적인 운영</div>
+          <p class="card-text">
+            검증된 파트너사와 함께 서비스를 운영하며,
+            모든 광고비는 실제 기업·브랜드 예산에서 집행됩니다.
+            정산 내역은 마이페이지에서 투명하게 확인하실 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section id="steps">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">참여 방법</h2>
+        <p class="section-subtitle">
+          핸드폰 하나면 충분합니다. 복잡한 기술이나 투자는 전혀 필요 없어요.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-title">무료 회원가입</div>
+          <p class="step-text">
+            휴대폰 번호와 카카오 계정만으로 1분 안에 가입할 수 있어요.
+            가입비나 이용료는 일절 없습니다.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-title">작업용 앱 설치</div>
+          <p class="step-text">
+            안내에 따라 작업용 앱을 설치하시면,
+            앱 안에서 오늘 참여 가능한 영상과 미션을 바로 확인하실 수 있습니다.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-title">영상 시청 & 인증</div>
+          <p class="step-text">
+            '오늘의 영상'을 선택해서 끝까지 시청해 주세요.
+            자동으로 완료 처리되거나, 간단한 시청 캡처만 올리면 미션이 완료됩니다.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-title">보상 적립 & 출금</div>
+          <p class="step-text">
+            영상 1개당 정해진 금액이 실시간으로 적립되고,
+            일정 금액 이상 쌓이면 언제든 본인 명의 은행 계좌로 출금 신청이 가능합니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install guide -->
+  <section id="install">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">앱 설치 안내</h2>
+        <p class="section-subtitle">
+          사용 중이신 휴대폰 종류에 맞게 아래 안내를 따라 설치해 주세요.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Android -->
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <div class="card-title">안드로이드에서 설치하기</div>
+          <p class="card-text">
+            안드로이드 휴대폰을 사용 중이시라면 아래 순서대로 진행해 주세요.
+          </p>
+          <ol class="install-list">
+            <li><strong>1단계:</strong> <a href="https://bit.ly/Google-Jexhor" target="_blank" rel="noopener noreferrer">https://bit.ly/Google-Jexhor</a> 링크를 눌러 주세요.</li>
+            <li><strong>2단계:</strong> 구글 플레이에서 <strong>Jexhor</strong> 앱을 설치한 뒤 실행합니다.</li>
+            <li><strong>3단계:</strong> 첫 화면에서 「새 사용자 등록」 버튼을 클릭합니다.</li>
+            <li><strong>4단계:</strong> 아이디(영문+숫자)와 비밀번호를 설정하고 「다음 단계」를 눌러 주세요.</li>
+            <li><strong>5단계:</strong> 프로필 사진을 업로드하고 닉네임(아무 이름이나 가능)을 입력한 후 「다음」을 누르면 가입이 완료됩니다.</li>
+            <li><strong>6단계:</strong> 상단 메뉴에서 친구 추가 화면으로 들어가 <strong>ID 432</strong>를 검색 → 프로필이 보이면 「친구 추가」 버튼을 눌러 주세요.</li>
+          </ol>
+          <p class="card-text" style="margin-top:10px;">
+            여기까지 완료해 주시면 <strong>첫 다운로드 + 담당자 ID 추가</strong> 보상으로 <strong>20,000원</strong>이 지급됩니다.
+          </p>
+        </div>
+
+        <!-- iOS -->
+        <div class="card">
+          <div class="card-icon">📱</div>
+          <div class="card-title">아이폰에서 설치하기</div>
+          <p class="card-text">
+            아이폰(iOS)을 사용 중이시라면 다음 순서대로 설치해 주세요.
+          </p>
+          <ol class="install-list">
+            <li><strong>1단계:</strong> <a href="https://bit.ly/Apple-Jexhor" target="_blank" rel="noopener noreferrer">https://bit.ly/Apple-Jexhor</a> 링크를 눌러 주세요.</li>
+            <li><strong>2단계:</strong> App Store에서 <strong>Jexhor</strong> 앱을 설치한 뒤 실행합니다.</li>
+            <li><strong>3단계:</strong> 첫 화면에서 「새 사용자 등록」 버튼을 클릭합니다.</li>
+            <li><strong>4단계:</strong> 아이디와 비밀번호를 설정하고 「다음 단계」 버튼을 눌러 주세요.</li>
+            <li><strong>5단계:</strong> 프로필 사진을 업로드하고 닉네임을 입력한 뒤 「다음」을 누르면 가입이 완료됩니다.</li>
+            <li><strong>6단계:</strong> 하단 메뉴에서 친구 추가 화면으로 이동해 <strong>ID 432</strong>를 검색 → 「친구 추가」 버튼을 눌러 주세요.</li>
+          </ol>
+          <p class="card-text" style="margin-top:10px;">
+            아이폰에서도 동일하게 <strong>첫 다운로드 후 ID 432 추가</strong>까지 완료해 주시면 <strong>20,000원</strong> 보상이 지급됩니다.
+          </p>
+        </div>
+
+        <!-- Photo guide -->
+        <div class="card">
+          <div class="card-icon">🖼️</div>
+          <div class="card-title">사진 보고 따라 하기</div>
+          <p class="card-text">
+            안내 드린 것처럼, 사진에 나온 순서대로만 따라 하시면 가입이 금방 끝납니다.
+          </p>
+          <ol class="install-list">
+            <li>「등록하기」 버튼 클릭</li>
+            <li>아이디 생성 → 비밀번호 설정</li>
+            <li>「다음」 버튼을 눌러 다음 단계로 이동</li>
+            <li>닉네임 입력 후 프로필 사진 업로드</li>
+            <li>마지막으로 「다음」 버튼을 한 번 더 누르면 가입 완료</li>
+            <li>가입 후 친구 추가 화면에서 <strong>ID 432</strong> 검색 → 「친구 추가」 버튼 클릭</li>
+          </ol>
+          <p class="card-text" style="margin-top:10px;">
+            전 과정에서 따로 비용을 내실 일은 없으며, <strong>ID 432 추가까지 완료</strong>해 주신 분들께만 20,000원 보상이 지급됩니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who uses -->
+  <section id="who">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">이런 분들께 특히 잘 맞아요</h2>
+        <p class="section-subtitle">
+          하루에 10~30분 정도만 영상 보실 수 있다면 누구나 시작하실 수 있어요.
+        </p>
+      </div>
+
+      <div class="people-grid">
+        <div>
+          <span class="pill">주부 · 프리랜서</span>
+          <p class="card-text" style="margin-bottom: 18px;">
+            집안일·육아 사이에 잠깐 쉬는 시간에 용돈을 조금씩 모으고 싶은 분들.
+            규칙적인 출퇴근이 어렵더라도, 집에서 핸드폰만 있으면 바로 참여할 수 있습니다.
+          </p>
+
+          <span class="pill">대학생 · 취준생</span>
+          <p class="card-text">
+            강의와 과제, 아르바이트 사이 잠깐 남는 시간을 활용하고 싶은 분들.
+            카페에서 쉬면서, 버스·지하철에서 이동하면서 영상을 시청해도 보상이 적립됩니다.
+          </p>
+        </div>
+        <div>
+          <span class="pill">직장인 · 교대 근무자</span>
+          <p class="card-text" style="margin-bottom: 18px;">
+            점심시간·퇴근 후나 야간 근무 전후에,
+            몸은 힘들지만 추가로 알바를 나갈 여유가 없는 분들께 적합합니다.
+          </p>
+
+          <span class="pill">부담 없이 시작해 보고 싶은 모든 분</span>
+          <p class="card-text">
+            투자·판매·모집 활동 없이, "그냥 영상만 보고 어느 정도 수익이 나는지"
+            가볍게 경험해 보고 싶은 분이라면 누구나 환영이에요.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 30px;" class="section-header">
+        <h3 class="section-title" style="font-size: 20px;">실제 참여자 한마디</h3>
+      </div>
+
+      <div class="people-grid">
+        <div class="quote-card">
+          “아이 재우고 20분 정도 영상 보는 게 습관이 됐어요.
+          한 달 정도 하니까 진짜로 통장에 생활비가 보태지니까
+          괜히 더 열심히 보게 되더라고요.”
+          <div class="quote-name">30대 주부 참여자</div>
+        </div>
+        <div class="quote-card">
+          “알바 끝나고 집에 와서 누워서 영상만 보는데,
+          한 달 모으니까 휴대폰 요금이 그냥 해결됐어요.
+          어렵지 않아서 계속 해보려고요.”
+          <div class="quote-name">20대 대학생 참여자</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">자주 묻는 질문</h2>
+        <p class="section-subtitle">
+          많은 분들이 가장 궁금해하시는 내용들을 정리해 드렸어요.
+        </p>
+      </div>
+
+      <div class="faq">
+        <div class="faq-item">
+          <div class="faq-q">Q. 진짜로 영상만 보면 돈이 생기나요?</div>
+          <div class="faq-a">
+            네. 광고주가 지불한 광고비와 데이터 사용료를
+            참여자분들께 보상 형태로 나눠 드리기 때문에,
+            영상 시청만으로도 수익이 발생합니다.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Q. 사기는 아니에요? 돈 내라고 하진 않나요?</div>
+          <div class="faq-a">
+            저희는 회원가입, 영상 시청, 출금까지 전부 무료입니다.
+            어떠한 투자금, 입금, 선불 결제도 요구하지 않습니다.
+            플랫폼 운영 비용은 전부 광고주 측 예산에서 처리됩니다.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Q. 개인정보는 안전하게 관리되나요?</div>
+          <div class="faq-a">
+            은행 계좌 정보는 출금 정산을 위한 용도로만 사용되며,
+            외부에 판매·공유되지 않습니다.
+            관련 법규를 준수해 암호화·보관하고, 필요한 최소한의 정보만 수집합니다.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Q. 하루에 어느 정도까지 벌 수 있나요?</div>
+          <div class="faq-a">
+            참여 시간과 미션 종류에 따라 달라지지만,
+            처음 시작하시는 분들도 하루 10~30분 참여로
+            일 평균 1만~4만 원 수준의 보상을 받는 경우가 많습니다.
+            (이는 예시이며, 실제 보상액은 참여 유형에 따라 달라질 수 있습니다.)
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Q. 언제든지 그만둘 수 있나요?</div>
+          <div class="faq-a">
+            네. 언제든 영상 시청을 중단하셔도 되고,
+            출금 가능한 금액만 받아 가신 후 계정을 삭제하실 수도 있습니다.
+            위약금이나 추가 비용은 전혀 없습니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="container" id="cta">
+    <div class="cta">
+      <div class="cta-title">오늘 영상부터 바로 보상 받으세요</div>
+      <p class="cta-text">
+        지금도 수많은 광고 영상들이 광고주 예산으로 올라오고 있습니다.<br />
+        지금 가입하시면 오늘 올라온 영상부터 바로 보상 적립이 시작됩니다.
+      </p>
+      <a href="#install" class="btn-primary">설치 방법 먼저 보기</a>
+      <p style="margin-top: 10px; font-size: 11px; opacity: 0.9;">
+        회원가입 후 자세한 이용 방법과 앱 설치 안내를 카카오톡으로 다시 한 번 안내해 드려요.
+      </p>
+
+      <!-- 스토어 다운로드 버튼 -->
+      <div class="store-buttons">
+        <a href="https://bit.ly/Apple-Jexhor" class="store-btn" target="_blank" rel="noopener noreferrer">
+          <span></span> App Store에서 다운로드
+        </a>
+        <a href="https://bit.ly/Google-Jexhor" class="store-btn" target="_blank" rel="noopener noreferrer">
+          <span>▶</span> Google Play에서 다운로드
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      © 2025 영상리워드. All rights reserved. · 본 서비스는 한국 내 파트너사와 함께 운영되고 있습니다.
+    </div>
+  </footer>
+</body>
+</html>
